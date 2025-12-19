@@ -20,15 +20,15 @@ import {
 
 /* -------------------- Data -------------------- */
 const reportData = [
-  { label: "Cardiovascular*", value: 90, color: 'bg-fuchsia-600' },
-  { label: "Are you using your reliever inhaler more than usual?", value: 75, color: 'bg-fuchsia-600' },
-  { label: "General appearance*", value: 65, color: 'bg-fuchsia-600' },
-  { label: "Have you had cold symptoms recently?", value: 55, color: 'bg-fuchsia-600' },
-  { label: "Gastrointestinal", value: 45, color: 'bg-fuchsia-600' },
-  { label: "Head/Neck", value: 35, color: 'bg-fuchsia-600' },
-  { label: "Do you feel you have less energy now than you did 2 or 3 years ago?", value: 30, color: 'bg-fuchsia-600' },
-  { label: "Do you feel tightness or discomfort in your chest?", value: 25, color: 'bg-fuchsia-600' },
-  { label: "Does your COPD prevent you from...", value: 20, color: 'bg-fuchsia-600' },
+  { label: "Cardiovascular*", value: 90, color: 'bg-primary' },
+  { label: "Are you using your reliever inhaler more than usual?", value: 75, color: 'bg-primary' },
+  { label: "General appearance*", value: 65, color: 'bg-primary' },
+  { label: "Have you had cold symptoms recently?", value: 55, color: 'bg-primary' },
+  { label: "Gastrointestinal", value: 45, color: 'bg-primary' },
+  { label: "Head/Neck", value: 35, color: 'bg-primary' },
+  { label: "Do you feel you have less energy now than you did 2 or 3 years ago?", value: 30, color: 'bg-primary' },
+  { label: "Do you feel tightness or discomfort in your chest?", value: 25, color: 'bg-primary' },
+  { label: "Does your COPD prevent you from...", value: 20, color: 'bg-primary' },
 ];
 
 const initialPatients = [
@@ -82,9 +82,9 @@ const PatientCard = ({ patient, onToggle }) => {
   return (
     <div
       onClick={() => onToggle(patient.id)}
-      className={`flex items-center ml-2 mt-4 p-4 rounded-xl ring-2 ring-fuchsia-200 cursor-pointer transition-all duration-150 gap-3
+      className={`flex items-center ml-2 mt-4 p-4 rounded-xl ring-2 ring-primary cursor-pointer transition-all duration-150 gap-3
         ${isSelected 
-          ? "ring-2 ring-cyan-500 dark:ring-cyan-400 bg-cyan-400 dark:bg-cyan-500" 
+          ? "ring-2 ring-primary dark:ring-primary bg-teal-500 dark:bg-cyan-500" 
           : "hover:bg-slate-50 dark:hover:bg-slate-800"
         }`}
     >
@@ -99,7 +99,7 @@ const PatientCard = ({ patient, onToggle }) => {
 
       {/* Prominent icon section stays same */}
       {patient.prominent && (
-        <div className="mr-2 p-2 rounded-full bg-fuchsia-200 dark:bg-white text-fuchsia-500">
+        <div className="mr-2 p-2 rounded-full bg-cyan-200 dark:bg-white text-cyan-500">
           <patient.icon size={18} />
         </div>
       )}
@@ -136,10 +136,10 @@ const MetricCard = ({ label, value, icon: Icon }) => (
     <div
       className="
         p-3 rounded-full 
-        bg-cyan-600/20 dark:bg-cyan-500/30 
+        bg-primary/20 dark:bg-cyan-500/30 
         text-cyan-700 dark:text-cyan-300
         transition-colors duration-300 
-        group-hover:bg-cyan-600 group-hover:text-white
+        group-hover:bg-primary group-hover:text-white
       "
     >
       <Icon size={20} />

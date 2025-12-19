@@ -1,74 +1,113 @@
-import React, { useState } from 'react';
-import { LogIn, Mail, Lock } from 'lucide-react'; // Using lucide-react for icons
+import React, { useState, useEffect } from 'react';
+import { Sun, Moon } from 'lucide-react'; 
 
-
-// Placeholder URL for the Respirology Logo (since local paths are not accessible)
+// === URL CONSTANTS ===
 const LOGO_URL = "src/images/RespirologyLogo.png"; 
+const LUNGS_GRAPHIC_URL = "src/images/c.png"; 
 
-// Placeholder URL for the background graphic (since local paths are not accessible)
-// We use a different color here to show the overlay effect
-const BACKGROUND_GRAPHIC_URL = "src/images/herosection.png"; 
-
-
-const MainHeader = ({ onLoginClick }) => {
-    // Define the custom style object here
-    const headerStyle = {
-        background: '#006975', // Solid deep teal background
-        borderBottomLeftRadius: '90px', // Applying the custom rounding as requested
-    };
+const FixedNavbar = ({ onLoginClick, currentTheme, onToggleTheme }) => {
+    const ThemeIcon = currentTheme === 'dark' ? Sun : Moon;
+    const navClasses = currentTheme === 'dark' ? 'bg-gray-800 text-white shadow-xl' : 'bg-[#00999e] text-white shadow-lg'; 
+    const iconClasses = currentTheme === 'dark' ? 'text-yellow-400 hover:text-yellow-200' : 'text-white hover:text-teal-200'; 
 
     return (
-      <header 
-        className="relative min-h-[92vh] overflow-hidden text-white" 
-        style={headerStyle} // Apply the background color and rounding here
-      >
-        
-        {/* 4. Background Graphic Placeholder (Lungs and Digital Pattern) */}
-        <div className="absolute inset-0 z-0 opacity-70 ">
-          <div 
-            className="w-full h-full " 
-            style={{ 
-              // Using placeholder URL and correct JS style format
-              backgroundImage: `url(${BACKGROUND_GRAPHIC_URL})`, 
-              backgroundSize: 'cover', 
-              backgroundPosition: 'right center',
-            }}
-          ></div>
-        </div>
-
-        {/* Content Wrapper (to ensure content sits above the background graphic) */}
-        <div className="relative z-10 p-8 mx-20 md:p-12 lg:p-16">
-
-          {/* 2. Navigation Bar (Logo and Buttons) */}
-          <nav className="flex justify-between items-center">
-            
-            {/* Logo Area */}
-            <div className="flex items-center space-x-2">
-              <img 
-                src={LOGO_URL} // Using placeholder URL
-                alt="Respirology Logo" 
-                className="h-16 w-auto ml-5" 
-                onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/150x50/FFFFFF/006975?text=RESPIR+LOGO"}}
-              />
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navClasses}`}>
+            <div className="flex justify-between items-center h-16 px-4 md:px-12 lg:px-20">
+                <div className="flex items-center space-x-2">
+                    <img src={LOGO_URL} alt="Respirology Logo" className="h-8 w-auto" />
+                </div>
+                <div className="flex items-center space-x-3">
+                    <button className={`p-2 transition-colors ${iconClasses}`} onClick={onToggleTheme}>
+                        <ThemeIcon size={24} />
+                    </button>
+                    <button onClick={onLoginClick} className="px-4 py-2 text-sm font-semibold text-gray-800 bg-[#F5DF4D] rounded-full shadow-md hover:bg-yellow-400 transition-colors">
+                        Login / Registration
+                    </button>
+                </div>
             </div>
+        </nav>
+    );
+};
 
-            {/* Login/Registration Button */}
-            <button onClick={onLoginClick} className="px-4 py-2 text-sm font-semibold text-gray-800 bg-[#FFD700] rounded-full shadow-lg hover:bg-yellow-300 transition-colors">
-              Login / Registration
-            </button>
-          </nav>
+const MainHeader = ({ onLoginClick, currentTheme, onToggleTheme }) => { 
+    const [isFixedNavVisible, setIsFixedNavVisible] = useState(false);
+    
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsFixedNavVisible(window.scrollY > 100);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []); 
 
-          {/* 3. Main Content Area (Title and Description) */}
-          {/* <div className="mt-20 md:mt-32 lg:mt-48 max-w-2xl text-white">
-            <h1 className="text-5xl md:text-7xl font-light leading-tight">
-              Advanced Respiratory Case-Based Learning
-            </h1>
-            <p className="mt-6 text-lg font-light text-gray-200">
-              Respirology’s interactive simulations enhance diagnostic reasoning, clinical decision-making, and evidence-based management skills.
-            </p>
-          </div> */}
-        </div>
-      </header>
+    return (
+        <>
+            {isFixedNavVisible && 
+                <FixedNavbar onLoginClick={onLoginClick} currentTheme={currentTheme} onToggleTheme={onToggleTheme} />
+            }
+
+            <header 
+                className="relative min-h-[60vh] md:min-h-[90vh] flex flex-col overflow-hidden text-white  transition-colors duration-500"
+                style={{ 
+                borderBottomLeftRadius: '90px',
+                background: currentTheme === 'dark' 
+                    ? 'linear-gradient(135deg, #006975 0%, #01191C 100%)' 
+                    : 'linear-gradient(135deg, #00999e 0%, #01191C 100%)'
+            }} 
+            > 
+                {/* --- MANUAL GRAPHIC LAYER --- */}
+           {/* --- MANUAL GRAPHIC LAYER --- */}
+<div className="absolute inset-0 z-0 flex justify-end items-center pointer-events-none">
+    {/* Increased width from w-1/2 to w-3/4 to allow the image more room to grow */}
+  <div className="w-full md:w-3/4 h-full relative transition-opacity">
+  <img 
+    src={LUNGS_GRAPHIC_URL} 
+    alt="Lungs Graphic"
+    className="w-full h-full object-contain object-right  scale-125 md:scale-150  translate-x-12  origin-right  filter   opacity-30"
+  />
+</div>
+</div>
+
+                {/* --- CONTENT LAYER --- */}
+                {/* We use flex-col and h-full to distribute nav at top and text in middle */}
+                <div className="relative z-10 w-full flex-grow flex flex-col px-4 md:px-12 lg:px-20">
+                    
+                    {/* Top Nav: Removed 'absolute' so it sits exactly at the top of the padding */}
+                    <nav className="w-full flex justify-between items-center pt-8 pb-4">
+                     <div className="flex items-center">
+                {/* Smaller, cleaner logo */}
+                    <img src={LOGO_URL}
+                    alt="Respirology Logo"
+                          className="h-9 md:h-14 w-auto"
+                          />
+                    </div>
+
+  {/* Smaller, balanced login button */}
+            <button onClick={onLoginClick}
+    className=" px-4 py-2 text-xs md:text-sm font-semibold text-gray-800 bg-[#F5DF4D] rounded-full shadow-md hover:bg-yellow-400 transition-transform  active:scale-95
+    ">Login / Registration
+                  </button>
+</nav>
+
+                    {/* Main Text Content: Centered vertically in the remaining space */}
+                   <div className="flex-grow flex items-center pb-8 lg:pb-24 mt-12 md:mt-0">
+                    <div className="max-w-xl sm:max-w-2xl lg:max-w-3xl">
+    
+                          <h1 className=" text-3xl sm:text-4xl md:text-5xl lg:text-[45px] font-normal leading-tight text-white tracking-tight mb-6 sm:mb-8 max-w-[18ch] sm:max-w-[26ch]">
+                              Advanced Respiratory Case-Based Learning
+                           </h1>
+
+    {/* Description */}
+  <p className="text-base sm:text-lg md:text-xl font-medium text-gray-100 leading-relaxed tracking-tight opacity-90 max-w-[46ch]">
+              Respirology&apos;s interactive simulations enhance diagnostic reasoning, clinical decision-making, and evidence-based management skills.
+    </p>
+
+
+</div>
+                      </div>
+                      </div>
+            </header>
+        </>
     );
 };
 

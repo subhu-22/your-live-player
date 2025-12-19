@@ -18,7 +18,7 @@ const Dashboard = () => {
       {/* Header with Title, Subtitle, and Action Buttons */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
-          <h1 className="font-bold text-2xl sm:text-3xl text-cyan-700 dark:text-secondary">
+          <h1 className="font-bold text-2xl sm:text-3xl text-primary dark:text-primary">
         Dashboard
            </h1>
           <p className="text-gray-600 dark:text-white">

@@ -6,7 +6,7 @@ export default function TopNav({ setIsOpen}) {
 
   
   return (
-    <div className="fixed w-full top-0 z-40 bg-cyan-600 dark:bg-slate-950 shadow p-2 flex items-center justify-between transition-colors">
+    <div className="fixed w-full top-0 z-40 bg-primary dark:bg-slate-950 shadow p-2 flex items-center justify-between transition-colors">
 
       {/* Hamburger */}
       <button

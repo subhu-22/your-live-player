@@ -44,14 +44,14 @@ const StatCard = ({ title, value, Icon }) => (
     <div className="relative z-10">
       {/* Number + Icon */}
       <div className="flex justify-between items-start mb-4">
-        <div className="font-extrabold text-4xl text-cyan-600 dark:text-secondary leading-tight">
+        <div className="font-extrabold text-4xl text-primary dark:text-primary leading-tight">
           {value.toLocaleString()}
         </div>
 
         <div
           className="
             p-2 rounded-xl 
-            bg-cyan-600  text-white
+            bg-primary  text-white
             shadow-md
             group-hover:scale-110 transition-transform duration-500
           "

@@ -42,10 +42,10 @@ const Cards = () => {
         
         {/* Header Content */}
         <header className="mb-12 max-w-7xl">
-          <h2 className="text-4xl font-bold mb-3 text-cyan-700">
+          <h2 className="text-4xl font-bold mb-3 text-primary">
             Virtual Cases
           </h2>
-          <p className="text-sm text-cyan-700 font-semibold">
+          <p className="text-sm text-primary font-semibold mt-4">
              Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
           </p>
         </header>

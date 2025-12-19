@@ -45,7 +45,7 @@ export default function Sidenav({ isOpen, setIsOpen }) {
             >
               {/* Prefer item.image, otherwise accept item.icon as URL or component */}
               {imgSrc ? (
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full ${isActive ? "bg-fuchsia-600" : "bg-fuchsia-500 dark:bg-transparent"}`}>
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full ${isActive ? "bg-primary" : "bg-primary dark:bg-transparent"}`}>
                   <img
                     src={imgSrc}
                     alt={item.name}
@@ -59,7 +59,7 @@ export default function Sidenav({ isOpen, setIsOpen }) {
               ) : IconOrUrl ? (
                 // If icon is a string URL -> render <img/>
                 typeof IconOrUrl === "string" ? (
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-full ${isActive ? "bg-fuchsia-600" : "bg-fuchsia-50 dark:bg-transparent"}`}>
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full ${isActive ? "bg-primary" : "bg-fuchsia-50 dark:bg-transparent"}`}>
                     <img
                       src={IconOrUrl}
                       alt={item.name}
